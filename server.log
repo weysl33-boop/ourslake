@@ -1,0 +1,79 @@
+[supabase] Client initialized successfully
+[Settings] Memory environment variables initialized
+Server listening on http://localhost:3000 (docs at /docs)
+[dbInit] Database initialized
+[firebase] Using service account key file: /Users/muratozturk/VSCodeProjects/MusicAI-API/serviceAccountKey.json
+[firebase] Firebase Admin SDK initialized successfully with project: musicai-3402b
+No processed transactions found, assuming no duplicates
+Verifying transaction with RevenueCat: 2000001027221165
+Error verifying purchase: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Purchase verification error: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Invalid transaction ID format: invalid
+Error verifying purchase: Error: Invalid transaction
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:265:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Purchase verification error: Error: Invalid transaction
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:265:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Invalid transaction ID format: 200000102
+Error verifying purchase: Error: Invalid transaction
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:265:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Purchase verification error: Error: Invalid transaction
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:265:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Verifying transaction with RevenueCat: 2000001027221164
+Error verifying purchase: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Purchase verification error: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Error verifying purchase: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Purchase verification error: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Error verifying purchase: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Purchase verification error: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Verifying transaction with RevenueCat: 2000001027221167
+Error verifying purchase: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Purchase verification error: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Error verifying purchase: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Purchase verification error: Error: Transaction already processed
+    at verifyPurchase (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/services/supabaseClient.js:238:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async verifyPurchaseHandler (/Users/muratozturk/VSCodeProjects/MusicAI-API/src/controllers/purchaseController.js:17:20)
+Verifying transaction with RevenueCat: 2000001027221165
+Verifying transaction with RevenueCat: 2000001027221166
+Verifying transaction with RevenueCat: 20000010272211664343

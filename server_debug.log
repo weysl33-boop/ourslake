@@ -1,0 +1,626 @@
+[supabase] Client initialized successfully
+[Settings] Loaded SUNO_API_BASE from process.env
+[Settings] Loaded SUNO_API_KEY from process.env
+[Settings] Loaded PUBLIC_CALLBACK_BASE_URL from process.env
+[Settings] Loaded SUNO_API_MODEL from process.env
+[Settings] Loaded REVENUECAT_API_KEY from process.env
+[Settings] Loaded SUPABASE_URL from process.env
+[Settings] Loaded SUPABASE_SERVICE_ROLE_KEY from process.env
+[Settings] Loaded SUPABASE_DB_URL from process.env
+[Settings] Loaded ADMIN_USERNAME from process.env
+[Settings] Loaded ADMIN_PASSWORD from process.env
+[Settings] Loaded ADMIN_JWT_SECRET from process.env
+[Settings] Memory environment variables initialized
+[Settings] Available env vars: [
+  'SUNO_API_BASE',
+  'SUNO_API_KEY',
+  'PUBLIC_CALLBACK_BASE_URL',
+  'SUNO_API_MODEL',
+  'REVENUECAT_API_KEY',
+  'SUPABASE_URL',
+  'SUPABASE_SERVICE_ROLE_KEY',
+  'SUPABASE_DB_URL',
+  'ADMIN_USERNAME',
+  'ADMIN_PASSWORD',
+  'ADMIN_JWT_SECRET'
+]
+Server listening on http://localhost:3000 (docs at /docs)
+[dbInit] Database initialized
+[firebase] Using service account key file: /Users/muratozturk/VSCodeProjects/MusicAI-API/serviceAccountKey.json
+[firebase] Firebase Admin SDK initialized successfully with project: musicai-3402b
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+🔍 DEBUG: Fetching tasks from table: music_tasks
+📊 DEBUG: Found tasks: 40
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 21,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'test_no_username', count: 0 },
+  { id: 'test_username_display', count: 0 },
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 21 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+🔍 DEBUG: Fetching tasks from table: music_tasks
+📊 DEBUG: Found tasks: 40
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 21,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'test_no_username', count: 0 },
+  { id: 'test_username_display', count: 0 },
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 21 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+🔍 DEBUG: Fetching tasks from table: music_tasks
+📊 DEBUG: Found tasks: 40
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 21,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'test_no_username', count: 0 },
+  { id: 'test_username_display', count: 0 },
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 21 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+🔍 DEBUG: Fetching tasks from table: music_tasks
+📊 DEBUG: Found tasks: 40
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 21,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'test_no_username', count: 0 },
+  { id: 'test_username_display', count: 0 },
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 21 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+🔍 DEBUG: Fetching tasks from table: music_tasks
+📊 DEBUG: Found tasks: 40
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 21,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'test_no_username', count: 0 },
+  { id: 'test_username_display', count: 0 },
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 21 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+🔍 DEBUG: Fetching tasks from table: music_tasks
+📊 DEBUG: Found tasks: 40
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 21,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'test_no_username', count: 0 },
+  { id: 'test_username_display', count: 0 },
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 21 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+🔍 DEBUG: Fetching tasks from table: music_tasks
+📊 DEBUG: Found tasks: 40
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 21,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'test_no_username', count: 0 },
+  { id: 'test_username_display', count: 0 },
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 21 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+🔍 DEBUG: Fetching tasks from table: music_tasks
+📊 DEBUG: Found tasks: 40
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 21,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'test_username_display', count: 0 },
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 21 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+🔍 DEBUG: Fetching tasks from table: music_tasks
+📊 DEBUG: Found tasks: 40
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 21,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 21 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+🔍 DEBUG: Fetching tasks from table: music_tasks
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+📊 DEBUG: Found tasks: 40
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 21,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 21 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 502.4
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 490
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 490
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 490
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 490
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 490
+}
+[Environment Check] Missing environment variables: []
+🔍 DEBUG: Fetching tasks from table: music_tasks
+📊 DEBUG: Found tasks: 41
+📋 DEBUG: Sample tasks: [
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' },
+  { user_id: '146F3C65-74A0-4EAD-995F-C16FE04E516F' }
+]
+🎵 DEBUG: Music counts: {
+  '146F3C65-74A0-4EAD-995F-C16FE04E516F': 17,
+  '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB': 22,
+  '71A3F409-0588-4873-B3D1-F1647314DC7F': 1,
+  'DEBDD83F-B392-4C8D-9975-522F4DF34859': 1
+}
+👥 DEBUG: Users with counts: [
+  { id: 'DEBDD83F-B392-4C8D-9975-522F4DF34859', count: 1 },
+  { id: '4895D454-CC4D-49AA-B4E9-700E0F8AFD30', count: 0 },
+  { id: '71A3F409-0588-4873-B3D1-F1647314DC7F', count: 1 },
+  { id: '146F3C65-74A0-4EAD-995F-C16FE04E516F', count: 17 },
+  { id: '8E6BA962-1F2E-4FEB-ADCA-11B3B2EF1CBB', count: 22 },
+  { id: 'deneme', count: 0 },
+  { id: 'test_user_1759357505194', count: 0 },
+  { id: 'user_12345', count: 0 }
+]
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 490
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 490
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 490
+}
+[Environment Check] Missing environment variables: []
+[Health Check] System health status: {
+  api: 'online',
+  database: 'connected',
+  firebase: 'active',
+  sunoApi: 'online',
+  sunoCredit: 490
+}
+[Environment Check] Missing environment variables: []
