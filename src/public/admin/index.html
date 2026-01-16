@@ -1,0 +1,2480 @@
+<!doctype html>
+<html class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MusicAI Admin Panel</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%236366f1'/><path d='M12 8 L12 20 C12 22.2 10.2 24 8 24 C5.8 24 4 22.2 4 20 C4 17.8 5.8 16 8 16 C8.5 16 9 16.1 9.5 16.3 L9.5 8 L12 8 Z' fill='white'/><rect x='11' y='8' width='1.5' height='8' fill='white'/><circle cx='20' cy='12' r='2' fill='white'/><rect x='19.5' y='12' width='1' height='6' fill='white'/></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.ckeditor.com/ckeditor5/41.0.0/classic/ckeditor.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.vectorgrid@1.3.0/dist/Leaflet.VectorGrid.bundled.js"></script>
+  <style>
+    * { font-family: 'Urbanist', system-ui, -apple-system, sans-serif; }
+    
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+    /* CKEditor 5 Styling */
+    #html-editor {
+      min-height: 500px;
+      background: white;
+      border-radius: 0.5rem;
+    }
+    
+    /* CKEditor 5 Dark Mode Support */
+    .dark #html-editor {
+      background: #1f2937;
+    }
+    
+    /* CKEditor 5 Toolbar Styling */
+    .ck-editor__editable {
+      min-height: 500px !important;
+      background: white !important;
+      color: #1f2937 !important;
+      border: 1px solid #d1d5db !important;
+      border-radius: 0.5rem !important;
+    }
+    
+    .dark .ck-editor__editable {
+      background: #1f2937 !important;
+      color: #f9fafb !important;
+      border-color: #4b5563 !important;
+    }
+    
+    /* CKEditor 5 Toolbar */
+    .ck-toolbar {
+      background: #f9fafb !important;
+      border: 1px solid #d1d5db !important;
+      border-bottom: none !important;
+      border-radius: 0.5rem 0.5rem 0 0 !important;
+    }
+    
+    .dark .ck-toolbar {
+      background: #374151 !important;
+      border-color: #4b5563 !important;
+    }
+    
+    /* CKEditor 5 Button Styling */
+    .ck-button {
+      color: #374151 !important;
+    }
+    
+    .dark .ck-button {
+      color: #d1d5db !important;
+    }
+    
+    .ck-button:hover {
+      background: #e5e7eb !important;
+    }
+    
+    .dark .ck-button:hover {
+      background: #4b5563 !important;
+    }
+    
+    .ck-button.ck-on {
+      background: #3b82f6 !important;
+      color: white !important;
+    }
+    
+    /* CKEditor 5 Dropdown Styling */
+    .ck-dropdown__panel {
+      background: white !important;
+      border: 1px solid #d1d5db !important;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .dark .ck-dropdown__panel {
+      background: #374151 !important;
+      border-color: #4b5563 !important;
+    }
+    
+    /* CKEditor 5 Content Styling */
+    .ck-editor__editable h1,
+    .ck-editor__editable h2,
+    .ck-editor__editable h3,
+    .ck-editor__editable h4,
+    .ck-editor__editable h5,
+    .ck-editor__editable h6 {
+      color: #1f2937 !important;
+      font-weight: 600 !important;
+    }
+    
+    .dark .ck-editor__editable h1,
+    .dark .ck-editor__editable h2,
+    .dark .ck-editor__editable h3,
+    .dark .ck-editor__editable h4,
+    .dark .ck-editor__editable h5,
+    .dark .ck-editor__editable h6 {
+      color: #f9fafb !important;
+    }
+    
+    .ck-editor__editable p {
+      color: #1f2937 !important;
+      line-height: 1.6 !important;
+    }
+    
+    .dark .ck-editor__editable p {
+      color: #f9fafb !important;
+    }
+    
+    .ck-editor__editable a {
+      color: #3b82f6 !important;
+      text-decoration: underline !important;
+    }
+    
+    .dark .ck-editor__editable a {
+      color: #60a5fa !important;
+    }
+    
+    .ck-editor__editable blockquote {
+      border-left: 4px solid #e5e7eb !important;
+      padding-left: 1rem !important;
+      margin: 1rem 0 !important;
+      font-style: italic !important;
+      color: #6b7280 !important;
+    }
+    
+    .dark .ck-editor__editable blockquote {
+      border-left-color: #4b5563 !important;
+      color: #9ca3af !important;
+    }
+    
+    .ck-editor__editable code {
+      background: #f3f4f6 !important;
+      padding: 0.25rem 0.5rem !important;
+      border-radius: 0.25rem !important;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
+      font-size: 0.875rem !important;
+      color: #1f2937 !important;
+    }
+    
+    .dark .ck-editor__editable code {
+      background: #374151 !important;
+      color: #f9fafb !important;
+    }
+    
+    .ck-editor__editable ul,
+    .ck-editor__editable ol {
+      color: #1f2937 !important;
+    }
+    
+    .dark .ck-editor__editable ul,
+    .dark .ck-editor__editable ol {
+      color: #f9fafb !important;
+    }
+    
+    .ck-editor__editable li {
+      color: #1f2937 !important;
+    }
+    
+    .dark .ck-editor__editable li {
+      color: #f9fafb !important;
+    }
+    
+    .ck-editor__editable table {
+      border-collapse: collapse !important;
+      width: 100% !important;
+    }
+    
+    .ck-editor__editable table td,
+    .ck-editor__editable table th {
+      border: 1px solid #d1d5db !important;
+      padding: 0.5rem !important;
+      color: #1f2937 !important;
+    }
+    
+    .dark .ck-editor__editable table td,
+    .dark .ck-editor__editable table th {
+      border-color: #4b5563 !important;
+      color: #f9fafb !important;
+    }
+    
+    .ck-editor__editable table th {
+      background: #f9fafb !important;
+      font-weight: 600 !important;
+    }
+    
+    .dark .ck-editor__editable table th {
+      background: #374151 !important;
+    }
+    
+    /* Enhanced CKEditor 5 Features Styling */
+    
+    /* Font Size and Family Dropdowns */
+    .ck-dropdown__panel {
+      max-height: 300px !important;
+      overflow-y: auto !important;
+    }
+    
+    .ck-list__item {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.875rem !important;
+    }
+    
+    .ck-list__item:hover {
+      background: #f3f4f6 !important;
+    }
+    
+    .dark .ck-list__item:hover {
+      background: #4b5563 !important;
+    }
+    
+    /* Color Picker Styling */
+    .ck-color-grid__tile {
+      border-radius: 0.25rem !important;
+      margin: 0.125rem !important;
+    }
+    
+    .ck-color-grid__tile:hover {
+      transform: scale(1.1) !important;
+      transition: transform 0.2s ease !important;
+    }
+    
+    /* Todo List Styling */
+    .ck-editor__editable .todo-list {
+      list-style: none !important;
+      padding-left: 0 !important;
+    }
+    
+    .ck-editor__editable .todo-list .todo-list__item {
+      display: flex !important;
+      align-items: flex-start !important;
+      margin: 0.25rem 0 !important;
+      padding: 0.25rem 0 !important;
+    }
+    
+    .ck-editor__editable .todo-list .todo-list__item .todo-list__item__checkbox {
+      margin-right: 0.5rem !important;
+      margin-top: 0.125rem !important;
+      cursor: pointer !important;
+    }
+    
+    .ck-editor__editable .todo-list .todo-list__item .todo-list__item__label {
+      flex: 1 !important;
+      line-height: 1.5 !important;
+    }
+    
+    /* Code Block Enhanced Styling */
+    .ck-editor__editable .code-block {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 0.5rem !important;
+      padding: 1rem !important;
+      margin: 1rem 0 !important;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace !important;
+      font-size: 0.875rem !important;
+      line-height: 1.6 !important;
+      overflow-x: auto !important;
+      position: relative !important;
+    }
+    
+    .dark .ck-editor__editable .code-block {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    
+    .ck-editor__editable .code-block::before {
+      content: attr(data-language) !important;
+      position: absolute !important;
+      top: 0.5rem !important;
+      right: 0.5rem !important;
+      background: #e2e8f0 !important;
+      color: #475569 !important;
+      padding: 0.25rem 0.5rem !important;
+      border-radius: 0.25rem !important;
+      font-size: 0.75rem !important;
+      font-weight: 500 !important;
+    }
+    
+    .dark .ck-editor__editable .code-block::before {
+      background: #334155 !important;
+      color: #cbd5e1 !important;
+    }
+    
+    /* Enhanced Table Styling */
+    .ck-editor__editable table {
+      border-collapse: collapse !important;
+      width: 100% !important;
+      margin: 1rem 0 !important;
+      border: 1px solid #d1d5db !important;
+      border-radius: 0.5rem !important;
+      overflow: hidden !important;
+    }
+    
+    .ck-editor__editable table td,
+    .ck-editor__editable table th {
+      border: 1px solid #d1d5db !important;
+      padding: 0.75rem !important;
+      text-align: left !important;
+      vertical-align: top !important;
+    }
+    
+    .dark .ck-editor__editable table {
+      border-color: #4b5563 !important;
+    }
+    
+    .dark .ck-editor__editable table td,
+    .dark .ck-editor__editable table th {
+      border-color: #4b5563 !important;
+    }
+    
+    .ck-editor__editable table th {
+      background: #f8fafc !important;
+      font-weight: 600 !important;
+      color: #374151 !important;
+    }
+    
+    .dark .ck-editor__editable table th {
+      background: #374151 !important;
+      color: #f9fafb !important;
+    }
+    
+    .ck-editor__editable table tr:nth-child(even) {
+      background: #f9fafb !important;
+    }
+    
+    .dark .ck-editor__editable table tr:nth-child(even) {
+      background: #1f2937 !important;
+    }
+    
+    /* Enhanced Image Styling */
+    .ck-editor__editable img {
+      max-width: 100% !important;
+      height: auto !important;
+      border-radius: 0.5rem !important;
+      margin: 0.5rem 0 !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .ck-editor__editable img:hover {
+      transform: scale(1.02) !important;
+      transition: transform 0.2s ease !important;
+    }
+    
+    /* Media Embed Enhanced Styling */
+    .ck-editor__editable .media {
+      margin: 1rem 0 !important;
+      text-align: center !important;
+      border-radius: 0.5rem !important;
+      overflow: hidden !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .ck-editor__editable .media iframe {
+      max-width: 100% !important;
+      border-radius: 0.5rem !important;
+    }
+    
+    /* Enhanced Blockquote Styling */
+    .ck-editor__editable blockquote {
+      border-left: 4px solid #3b82f6 !important;
+      padding: 1rem 1.5rem !important;
+      margin: 1rem 0 !important;
+      font-style: italic !important;
+      color: #4b5563 !important;
+      background: #f8fafc !important;
+      border-radius: 0.5rem !important;
+      position: relative !important;
+    }
+    
+    .dark .ck-editor__editable blockquote {
+      border-left-color: #60a5fa !important;
+      color: #9ca3af !important;
+      background: #374151 !important;
+    }
+    
+    .ck-editor__editable blockquote::before {
+      content: '"' !important;
+      font-size: 3rem !important;
+      color: #3b82f6 !important;
+      position: absolute !important;
+      top: -0.5rem !important;
+      left: 0.5rem !important;
+      line-height: 1 !important;
+    }
+    
+    .dark .ck-editor__editable blockquote::before {
+      color: #60a5fa !important;
+    }
+    
+    /* Enhanced Horizontal Line */
+    .ck-editor__editable hr {
+      border: none !important;
+      border-top: 3px solid #e5e7eb !important;
+      margin: 2rem 0 !important;
+      position: relative !important;
+    }
+    
+    .dark .ck-editor__editable hr {
+      border-top-color: #4b5563 !important;
+    }
+    
+    .ck-editor__editable hr::after {
+      content: '◆' !important;
+      position: absolute !important;
+      top: -0.75rem !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      background: white !important;
+      color: #e5e7eb !important;
+      padding: 0 1rem !important;
+      font-size: 1.5rem !important;
+    }
+    
+    .dark .ck-editor__editable hr::after {
+      background: #1f2937 !important;
+      color: #4b5563 !important;
+    }
+    
+    /* Enhanced Link Styling */
+    .ck-editor__editable a {
+      color: #3b82f6 !important;
+      text-decoration: underline !important;
+      text-decoration-color: #93c5fd !important;
+      text-underline-offset: 2px !important;
+      transition: all 0.2s ease !important;
+    }
+    
+    .dark .ck-editor__editable a {
+      color: #60a5fa !important;
+      text-decoration-color: #3b82f6 !important;
+    }
+    
+    .ck-editor__editable a:hover {
+      color: #1d4ed8 !important;
+      text-decoration-color: #1d4ed8 !important;
+      text-decoration-thickness: 2px !important;
+    }
+    
+    .dark .ck-editor__editable a:hover {
+      color: #93c5fd !important;
+      text-decoration-color: #93c5fd !important;
+    }
+    
+    /* Enhanced Text Formatting */
+    .ck-editor__editable strong {
+      font-weight: 700 !important;
+      color: #1f2937 !important;
+    }
+    
+    .dark .ck-editor__editable strong {
+      color: #f9fafb !important;
+    }
+    
+    .ck-editor__editable em {
+      font-style: italic !important;
+      color: #4b5563 !important;
+    }
+    
+    .dark .ck-editor__editable em {
+      color: #9ca3af !important;
+    }
+    
+    .ck-editor__editable u {
+      text-decoration: underline !important;
+      text-decoration-color: #3b82f6 !important;
+      text-underline-offset: 2px !important;
+    }
+    
+    .ck-editor__editable s {
+      text-decoration: line-through !important;
+      text-decoration-color: #ef4444 !important;
+      color: #6b7280 !important;
+    }
+    
+    .dark .ck-editor__editable s {
+      color: #9ca3af !important;
+    }
+    
+    .ck-editor__editable sub {
+      vertical-align: sub !important;
+      font-size: 0.75em !important;
+      color: #6b7280 !important;
+    }
+    
+    .dark .ck-editor__editable sub {
+      color: #9ca3af !important;
+    }
+    
+    .ck-editor__editable sup {
+      vertical-align: super !important;
+      font-size: 0.75em !important;
+      color: #6b7280 !important;
+    }
+    
+    .dark .ck-editor__editable sup {
+      color: #9ca3af !important;
+    }
+    
+    /* Enhanced Alignment */
+    .ck-editor__editable .text-left {
+      text-align: left !important;
+    }
+    
+    .ck-editor__editable .text-center {
+      text-align: center !important;
+    }
+    
+    .ck-editor__editable .text-right {
+      text-align: right !important;
+    }
+    
+    .ck-editor__editable .text-justify {
+      text-align: justify !important;
+    }
+    
+    /* Special Characters */
+    .ck-editor__editable .special-character {
+      font-family: 'Times New Roman', serif !important;
+      font-size: 1.2em !important;
+      color: #3b82f6 !important;
+      background: #f0f9ff !important;
+      padding: 0.125rem 0.25rem !important;
+      border-radius: 0.25rem !important;
+      border: 1px solid #bae6fd !important;
+    }
+    
+    .dark .ck-editor__editable .special-character {
+      color: #60a5fa !important;
+      background: #1e3a8a !important;
+      border-color: #3b82f6 !important;
+    }
+    
+    /* Find and Replace Dialog */
+    .ck-find-and-replace-form {
+      background: white !important;
+      border: 1px solid #d1d5db !important;
+      border-radius: 0.5rem !important;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .dark .ck-find-and-replace-form {
+      background: #374151 !important;
+      border-color: #4b5563 !important;
+    }
+    
+    /* Source Editing */
+    .ck-source-editing-area {
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace !important;
+      font-size: 0.875rem !important;
+      line-height: 1.5 !important;
+      background: #f8fafc !important;
+      color: #1f2937 !important;
+    }
+    
+    .dark .ck-source-editing-area {
+      background: #1e293b !important;
+      color: #e2e8f0 !important;
+    }
+    
+    /* Raw HTML Editor Styling */
+    #raw-html-editor {
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'Courier New', monospace !important;
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+      tab-size: 2 !important;
+      background: #f8fafc !important;
+      color: #1e293b !important;
+      border: none !important;
+      outline: none !important;
+      resize: vertical !important;
+    }
+    
+    .dark #raw-html-editor {
+      background: #0f172a !important;
+      color: #e2e8f0 !important;
+    }
+    
+    #raw-html-editor:focus {
+      box-shadow: inset 0 0 0 2px #3b82f6 !important;
+    }
+    
+    .dark #raw-html-editor:focus {
+      box-shadow: inset 0 0 0 2px #60a5fa !important;
+    }
+    
+    /* HTML Editor Container Header */
+    #html-editor-container .bg-gray-50 {
+      background: #f1f5f9 !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+    }
+    
+    .dark #html-editor-container .bg-gray-50 {
+      background: #1e293b !important;
+      border-bottom-color: #334155 !important;
+    }
+    
+    /* Syntax highlighting for HTML */
+    #raw-html-editor::selection {
+      background: #3b82f6 !important;
+      color: white !important;
+    }
+    
+    .dark #raw-html-editor::selection {
+      background: #60a5fa !important;
+      color: #0f172a !important;
+    }
+    
+    /* Scrollbar styling for raw HTML editor */
+    #raw-html-editor::-webkit-scrollbar {
+      width: 8px !important;
+      height: 8px !important;
+    }
+    
+    #raw-html-editor::-webkit-scrollbar-track {
+      background: #f1f5f9 !important;
+    }
+    
+    .dark #raw-html-editor::-webkit-scrollbar-track {
+      background: #1e293b !important;
+    }
+    
+    #raw-html-editor::-webkit-scrollbar-thumb {
+      background: #cbd5e1 !important;
+      border-radius: 4px !important;
+    }
+    
+    .dark #raw-html-editor::-webkit-scrollbar-thumb {
+      background: #475569 !important;
+    }
+    
+    #raw-html-editor::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8 !important;
+    }
+    
+    .dark #raw-html-editor::-webkit-scrollbar-thumb:hover {
+      background: #64748b !important;
+    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes dialogIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    
+    .animate-slideIn { animation: slideIn 0.3s ease-out; }
+    .animate-fadeIn { animation: fadeIn 0.3s ease-out; }
+    .animate-slideUp { animation: slideUp 0.4s ease-out; }
+    .animate-toastIn { animation: toastIn 0.3s ease-out; }
+    .animate-spin { animation: spin 0.8s linear infinite; }
+    .music-dialog:not(.hidden) { animation: fadeIn 0.2s ease-out; }
+    .music-dialog:not(.hidden) > div { animation: dialogIn 0.3s ease-out; }
+    
+    /* Hide scrollbar in music modal and lyrics */
+    .music-dialog > div,
+    #music-player-modal > div,
+    #music-modal-lyrics-text {
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE and Edge */
+    }
+    .music-dialog > div::-webkit-scrollbar,
+    #music-player-modal > div::-webkit-scrollbar,
+    #music-modal-lyrics-text::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+    
+    input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+      min-height: 42px;
+      padding: 10px 14px !important;
+      border: 1px solid rgb(209 213 219); /* gray-300 */
+      transition: all 0.2s;
+    }
+    
+    .dark input:not([type="checkbox"]):not([type="radio"]), 
+    .dark textarea, 
+    .dark select {
+      border-color: rgb(75 85 99); /* gray-600 */
+    }
+    
+    button { min-height: 42px; transition: all 0.2s; }
+    button.rounded-full { min-height: unset !important; padding: 0 !important; }
+    button.rounded-full.w-10 { width: 40px; height: 40px; }
+    button.rounded-full.w-12 { width: 48px; height: 48px; }
+      .dark { color-scheme: dark; }
+      .page { display: none; }
+      .page.active { display: block; }
+      
+      /* World Map Styles */
+      #worldMap { 
+        height: 100%; 
+        width: 100%; 
+        border-radius: 0.75rem;
+        overflow: hidden;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+      
+      .leaflet-container {
+        background: #f8fafc !important;
+        border-radius: 0.75rem;
+      }
+      
+      .dark .leaflet-container {
+        background: #1f2937 !important;
+      }
+      
+      .leaflet-tile {
+        filter: brightness(1) contrast(1.05) saturate(1.1);
+        border-radius: 0;
+      }
+      
+      .dark .leaflet-tile {
+        filter: brightness(0.8) contrast(1.2) saturate(0.8) hue-rotate(180deg);
+      }
+      
+      .leaflet-control-zoom {
+        border: none !important;
+        border-radius: 0.5rem !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+      }
+      
+      .leaflet-control-zoom a {
+        background: white !important;
+        color: #374151 !important;
+        border: none !important;
+        border-radius: 0.5rem !important;
+        font-weight: 600 !important;
+        transition: all 0.2s !important;
+      }
+      
+      .leaflet-control-zoom a:hover {
+        background: #f3f4f6 !important;
+        color: #1f2937 !important;
+      }
+      
+      .dark .leaflet-control-zoom a {
+        background: #374151 !important;
+        color: #f9fafb !important;
+      }
+      
+      .dark .leaflet-control-zoom a:hover {
+        background: #4b5563 !important;
+        color: white !important;
+      }
+      
+      .country-tooltip {
+        background: transparent !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 0.75rem !important;
+        padding: 0 !important;
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        text-align: center !important;
+        min-width: 120px !important;
+      }
+      
+      .country-tooltip::before {
+        display: none !important;
+      }
+      
+      .country-tooltip .tooltip-content {
+        background: rgba(17, 24, 39, 0.95) !important;
+        color: white !important;
+        border-radius: 0.75rem !important;
+        padding: 0.75rem 1rem !important;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+        backdrop-filter: blur(8px) !important;
+        position: relative !important;
+      }
+      
+      .country-tooltip .tooltip-content::after {
+        content: '' !important;
+        position: absolute !important;
+        bottom: -6px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 0 !important;
+        height: 0 !important;
+        border-left: 6px solid transparent !important;
+        border-right: 6px solid transparent !important;
+        border-top: 6px solid rgba(17, 24, 39, 0.95) !important;
+      }
+      
+      .leaflet-popup-content-wrapper {
+        border-radius: 0.75rem !important;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+        border: none !important;
+      }
+      
+      .leaflet-popup-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        font-family: 'Urbanist', system-ui, -apple-system, sans-serif !important;
+      }
+      
+      .leaflet-popup-tip {
+        background: white !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      
+      .dark .leaflet-popup-tip {
+        background: #374151 !important;
+      }
+      
+      .dark .leaflet-popup-content-wrapper {
+        background: #374151 !important;
+        color: #f9fafb !important;
+      }
+      
+      /* Ensure pages fit properly */
+      .page {
+        min-height: 0;
+        overflow: visible;
+      }
+      
+      /* Hide map containers by default */
+      .map-container {
+        display: none;
+      }
+      
+      /* Remove selection rectangle on map clicks */
+      .leaflet-container {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        outline: none !important;
+      }
+      
+      .leaflet-container:focus {
+        outline: none !important;
+        box-shadow: none !important;
+      }
+      
+      /* Remove any selection styling */
+      .leaflet-interactive:focus {
+        outline: none !important;
+        box-shadow: none !important;
+      }
+      
+      /* Disable text selection on map elements */
+      .leaflet-control,
+      .leaflet-popup,
+      .leaflet-tooltip {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+      
+      /* Remove any selection rectangles or focus indicators */
+      .leaflet-container * {
+        -webkit-tap-highlight-color: transparent !important;
+        -webkit-touch-callout: none !important;
+        -webkit-user-select: none !important;
+        -khtml-user-select: none !important;
+        -moz-user-select: none !important;
+        -ms-user-select: none !important;
+        user-select: none !important;
+      }
+      
+      /* Prevent any focus outlines on map elements */
+      .leaflet-container *:focus {
+        outline: none !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      
+      /* Page Animation Keyframes */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      
+      @keyframes slideInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      /* Page Transition Animations */
+      .page {
+        animation: fadeInUp 0.4s ease-out forwards;
+      }
+      
+      /* Card Hover Animations */
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .card-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      
+      /* Button Animations */
+      .btn-animate {
+        transition: all 0.2s ease-in-out;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .btn-animate:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      
+      .btn-animate:active {
+        transform: translateY(0);
+      }
+      
+      /* Input Focus Animations */
+      .input-animate {
+        transition: all 0.3s ease-in-out;
+      }
+      
+      .input-animate:focus {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      }
+      
+      /* Table Row Animations */
+      .table-row {
+        transition: all 0.2s ease-in-out;
+      }
+      
+      .table-row:hover {
+        background-color: rgba(99, 102, 241, 0.05);
+        transform: translateX(2px);
+      }
+      
+      /* Badge Animations */
+      .badge-animate {
+        animation: scaleIn 0.3s ease-out;
+        transition: all 0.2s ease-in-out;
+      }
+      
+      .badge-animate:hover {
+        transform: scale(1.05);
+      }
+      
+      /* Icon Animations */
+      .icon-animate {
+        transition: all 0.2s ease-in-out;
+      }
+      
+      .icon-animate:hover {
+        transform: scale(1.1) rotate(5deg);
+      }
+      
+      /* Staggered Animation Delays */
+      .animate-delay-1 { animation-delay: 0.1s; }
+      .animate-delay-2 { animation-delay: 0.2s; }
+      .animate-delay-3 { animation-delay: 0.3s; }
+      .animate-delay-4 { animation-delay: 0.4s; }
+      .animate-delay-5 { animation-delay: 0.5s; }
+      
+      /* Loading Animation */
+      @keyframes pulse {
+        0%, 100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+      
+      .loading-pulse {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      
+      /* Fix table overflow */
+      .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+      }
+      
+      /* Modal backdrop click to close */
+      .modal-backdrop {
+        cursor: pointer;
+      }
+      
+      .modal-content {
+        cursor: default;
+      }
+    
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+      .sidebar.open { transform: translateX(0); }
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
+    };
+  </script>
+</head>
+<body class="h-full bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+  
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 space-y-2"></div>
+
+  <!-- Delete Task Confirmation Modal -->
+  <div id="delete-task-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 modal-backdrop" onclick="closeDeleteTaskModal()">
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-md w-full p-6 animate-dialogIn modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="flex-shrink-0 w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center">
+          <i class="fas fa-exclamation-triangle text-2xl text-red-600 dark:text-red-400"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Delete Task</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">This action cannot be undone</p>
+        </div>
+      </div>
+      <p class="text-gray-700 dark:text-gray-300 mb-6">Are you sure you want to delete this task? This will permanently remove the task and all its data.</p>
+      <div class="flex gap-3 justify-end">
+        <button onclick="closeDeleteTaskModal()" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors">
+          Cancel
+        </button>
+        <button onclick="confirmDeleteTask()" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors">
+          Delete Task
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="logout-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 modal-backdrop" onclick="closeLogoutModal()">
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-md w-full p-6 animate-dialogIn modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="flex-shrink-0 w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center">
+          <i class="fas fa-sign-out-alt text-2xl text-orange-600 dark:text-orange-400"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Logout</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">End your admin session</p>
+        </div>
+      </div>
+      <p class="text-gray-700 dark:text-gray-300 mb-6">Are you sure you want to logout? You'll need to sign in again to access the admin panel.</p>
+      <div class="flex gap-3 justify-end">
+        <button onclick="closeLogoutModal()" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors">
+          Cancel
+        </button>
+        <button onclick="confirmLogout()" class="px-4 py-2 text-sm font-medium text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors">
+          Logout
+        </button>
+      </div>
+    </div>
+    </div>
+
+    <!-- Delete User Confirmation Modal -->
+    <div id="delete-user-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 modal-backdrop" onclick="closeDeleteUserModal()">
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-md w-full p-6 animate-dialogIn modal-content" onclick="event.stopPropagation()">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center">
+            <i class="fas fa-user-times text-2xl text-red-600 dark:text-red-400"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Delete User</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">This action cannot be undone</p>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300 mb-6">Are you sure you want to delete this user? This will permanently remove the user and all their data from the system.</p>
+        <div class="flex gap-3 justify-end">
+          <button onclick="closeDeleteUserModal()" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors">
+            Cancel
+          </button>
+          <button onclick="confirmDeleteUser()" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors">
+            Delete User
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Public Music Confirmation Modal -->
+    <div id="delete-public-music-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 modal-backdrop" onclick="closeDeletePublicMusicModal()">
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-md w-full p-6 animate-dialogIn modal-content" onclick="event.stopPropagation()">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center">
+            <i class="fas fa-music text-2xl text-red-600 dark:text-red-400"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Delete Public Music</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">This action cannot be undone</p>
+          </div>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300 mb-6">Are you sure you want to delete this public music? This will permanently remove the music and all its data from the system.</p>
+        <div class="flex gap-3 justify-end">
+          <button onclick="closeDeletePublicMusicModal()" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors">
+            Cancel
+          </button>
+          <button onclick="confirmDeletePublicMusic()" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors">
+            Delete Music
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Music Player Modal -->
+    <div id="music-player-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 modal-backdrop" onclick="closeMusicPlayerModal()">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-dialogIn modal-content" onclick="event.stopPropagation()">
+        <div class="sticky top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4 flex items-center justify-between z-10">
+          <h3 id="music-modal-title" class="text-lg font-bold text-gray-900 dark:text-gray-100">Music Player</h3>
+          <button onclick="closeMusicPlayerModal()" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors">
+            <svg class="w-6 h-6 text-gray-600 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        
+        <div class="p-6 space-y-6">
+          <div class="flex gap-4">
+            <img id="music-modal-cover" src="" alt="Cover" class="w-32 h-32 object-cover rounded-xl shadow-lg flex-shrink-0 hidden" onerror="this.style.display='none'" />
+            <div class="flex-1">
+              <p id="music-modal-tags" class="text-sm text-gray-500 dark:text-gray-400 mb-2"></p>
+              <p id="music-modal-duration" class="text-sm text-gray-600 dark:text-gray-300"></p>
+            </div>
+          </div>
+          
+          <div class="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+            <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3">Audio Player</h4>
+            <audio id="music-modal-audio" src="" class="hidden"></audio>
+            
+            <div class="flex items-center gap-3">
+              <button id="music-modal-play-btn" onclick="toggleMusicModalPlay()" class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white flex items-center justify-center transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+                <svg class="play-icon w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg class="pause-icon hidden w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                </svg>
+              </button>
+              
+              <div class="flex-1 min-w-0 space-y-2">
+                <div class="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
+                  <span id="music-modal-current-time" class="font-mono tabular-nums">0:00</span>
+                  <span id="music-modal-total-time" class="font-mono tabular-nums">0:00</span>
+                </div>
+                <div class="custom-seekbar-container relative h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden cursor-pointer group" onclick="handleMusicModalSeekbarClick(event)">
+                  <div id="music-modal-progress" class="seekbar-progress absolute left-0 top-0 h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all" style="width: 0%">
+                    <div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  </div>
+                </div>
+              </div>
+              
+              <a id="music-modal-download" href="" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white flex items-center justify-center transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          
+          <div id="music-modal-lyrics" class="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 border border-gray-200 dark:border-gray-700 hidden">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Lyrics</h4>
+              <button id="music-modal-copy-lyrics" onclick="copyMusicModalLyrics()" class="inline-flex items-center gap-1 rounded-lg bg-gray-100 dark:bg-gray-800 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Copy Lyrics
+              </button>
+            </div>
+            <pre id="music-modal-lyrics-text" class="text-sm text-gray-600 dark:text-gray-400 whitespace-pre-wrap font-sans bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-600 max-h-96 overflow-y-auto"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Public Music Player Modal -->
+    <div id="public-music-player-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 modal-backdrop" onclick="closePublicMusicPlayerModal()">
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto animate-dialogIn modal-content" onclick="event.stopPropagation()">
+        <!-- Header -->
+        <div class="flex items-center gap-4 p-6 border-b border-gray-200 dark:border-gray-700">
+          <div class="flex-shrink-0 w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center">
+            <i class="fas fa-music text-2xl text-purple-600 dark:text-purple-400"></i>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Public Music Player</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Play and manage public music</p>
+          </div>
+          <button onclick="closePublicMusicPlayerModal()" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+        
+        <div class="p-6">
+          <!-- Music Info Card -->
+          <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 mb-6">
+            <div class="flex items-center gap-6">
+              <div id="public-music-cover" class="w-24 h-24 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
+                <i class="fas fa-music text-white text-3xl"></i>
+              </div>
+              <div class="flex-1">
+                <h4 id="public-music-title" class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Song Title</h4>
+                <p id="public-music-artist" class="text-sm text-gray-600 dark:text-gray-400 mb-1">Artist Name</p>
+                <p id="public-music-duration" class="text-xs text-gray-500 dark:text-gray-500 mb-3">0:00</p>
+                <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-1">
+                    <i class="fas fa-heart text-red-500"></i>
+                    <span id="public-music-like-count" class="text-sm font-medium text-gray-700 dark:text-gray-300">0</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <i class="fas fa-tag text-green-500"></i>
+                    <span id="public-music-style" class="text-sm text-gray-500 dark:text-gray-400">-</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <i class="fas fa-calendar text-blue-500"></i>
+                    <span id="public-music-date" class="text-sm text-gray-500 dark:text-gray-400">-</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Custom Audio Player -->
+          <div class="mb-6">
+            <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4">
+              <h5 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-4">Audio Player</h5>
+              
+              <div class="flex items-center gap-3">
+                <button id="public-music-modal-play-btn" onclick="togglePublicMusicModalPlay()" class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white flex items-center justify-center transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+                  <svg class="play-icon w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <svg class="pause-icon hidden w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                  </svg>
+                </button>
+                
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div class="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
+                    <span id="public-music-modal-current-time" class="font-mono tabular-nums">0:00</span>
+                    <span id="public-music-modal-total-time" class="font-mono tabular-nums">0:00</span>
+                  </div>
+                  <div class="custom-seekbar-container relative h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden cursor-pointer group" onclick="handlePublicMusicModalSeekbarClick(event)">
+                    <div id="public-music-modal-progress" class="seekbar-progress absolute left-0 top-0 h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all" style="width: 0%">
+                      <div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                  </div>
+                </div>
+                
+                <a id="public-music-modal-download" href="" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white flex items-center justify-center transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </a>
+              </div>
+              
+              <audio id="public-music-audio" preload="metadata" class="hidden">
+                <source src="" type="audio/mpeg">
+                Your browser does not support the audio element.
+              </audio>
+            </div>
+          </div>
+          
+          <!-- Lyrics Section -->
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-3">
+              <h5 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Lyrics</h5>
+              <button onclick="copyPublicMusicLyrics()" class="inline-flex items-center gap-1 rounded-lg bg-gray-100 dark:bg-gray-800 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                <i class="fas fa-copy"></i>
+                Copy Lyrics
+              </button>
+            </div>
+            <div id="public-music-lyrics" class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4 max-h-64 overflow-y-auto">
+              <p class="text-sm text-gray-600 dark:text-gray-300">No lyrics available</p>
+            </div>
+          </div>
+          
+          <!-- Actions -->
+          <div class="flex gap-3">
+            <button onclick="likePublicMusic()" id="public-music-like-btn" class="flex-1 px-4 py-2.5 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 rounded-lg hover:bg-red-200 dark:hover:bg-red-900/60 transition-colors font-medium">
+              <i class="fas fa-heart mr-2"></i>Like (<span id="public-music-like-count-btn">0</span>)
+            </button>
+            <button onclick="downloadPublicMusic()" class="flex-1 px-4 py-2.5 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-lg hover:bg-green-200 dark:hover:bg-green-900/60 transition-colors font-medium">
+              <i class="fas fa-download mr-2"></i>Download
+            </button>
+            <button onclick="openPublicMusicInNewTab()" class="flex-1 px-4 py-2.5 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-lg hover:bg-blue-200 dark:hover:bg-blue-900/60 transition-colors font-medium">
+              <i class="fas fa-external-link-alt mr-2"></i>Open
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Download .env File Dialog -->
+  <div id="download-env-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 modal-backdrop" onclick="closeDownloadEnvModal()">
+    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-2xl w-full p-6 animate-dialogIn modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="flex-shrink-0 w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
+          <i class="fas fa-download text-green-600 dark:text-green-400 text-lg"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Download Environment File</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Export your configuration for deployment</p>
+        </div>
+      </div>
+      
+      <div class="mb-6">
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+          This will download a .env file containing all your current environment variables, including Firebase configuration. 
+          You can use this file to configure your deployment platform.
+        </p>
+        
+        <div class="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+          <h4 class="text-sm font-semibold text-blue-800 dark:text-blue-200 mb-3">Deployment Instructions</h4>
+          <div class="space-y-3 text-sm text-blue-700 dark:text-blue-300">
+            <div>
+              <strong>For Vercel:</strong>
+              <ol class="list-decimal list-inside mt-1 space-y-1 ml-4">
+                <li>Go to your Vercel project dashboard</li>
+                <li>Navigate to Settings → Environment Variables</li>
+                <li>Add each variable from the downloaded .env file</li>
+                <li>Set the environment to "Production" for each variable</li>
+              </ol>
+            </div>
+            <div>
+              <strong>For Netlify:</strong>
+              <ol class="list-decimal list-inside mt-1 space-y-1 ml-4">
+                <li>Go to your Netlify site dashboard</li>
+                <li>Navigate to Site settings → Environment variables</li>
+                <li>Add each variable from the downloaded .env file</li>
+              </ol>
+            </div>
+            <div>
+              <strong>For Railway:</strong>
+              <ol class="list-decimal list-inside mt-1 space-y-1 ml-4">
+                <li>Go to your Railway project dashboard</li>
+                <li>Navigate to Variables tab</li>
+                <li>Add each variable from the downloaded .env file</li>
+              </ol>
+            </div>
+            <div>
+              <strong>For Render:</strong>
+              <ol class="list-decimal list-inside mt-1 space-y-1 ml-4">
+                <li>Go to your Render service dashboard</li>
+                <li>Navigate to Environment tab</li>
+                <li>Add each variable from the downloaded .env file</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex gap-3 justify-end">
+        <button onclick="closeDownloadEnvModal()" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition-colors">
+          Cancel
+        </button>
+        <button onclick="downloadEnvFile()" class="px-4 py-2 text-sm font-medium text-white bg-green-600 hover:bg-green-700 rounded-lg transition-colors">
+          Download .env File
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Page -->
+  <div id="auth-page" class="min-h-screen flex items-center justify-center p-4 animate-fadeIn">
+    <div class="w-full max-w-md bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-2xl rounded-2xl p-8 animate-slideUp">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-bold text-2xl shadow-lg mb-4">M</div>
+        <h2 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">Welcome Back</h2>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Sign in to access the admin dashboard</p>
+      </div>
+      <form onsubmit="login(event)" class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Username</label>
+          <input id="username" type="text" autocomplete="username" class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500" required />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Password</label>
+          <input id="password" type="password" autocomplete="current-password" class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500" required />
+        </div>
+        <button type="submit" class="w-full inline-flex justify-center items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-3 text-base font-semibold text-white shadow-lg hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transform hover:scale-[1.02] transition-all">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+          </svg>
+          Sign In
+        </button>
+      </form>
+      
+      <!-- Default Credentials Info -->
+       <!-- 
+      <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+        <div class="flex items-start gap-3">
+          <div class="flex-shrink-0">
+            <i class="fas fa-info-circle text-blue-500 text-lg"></i>
+          </div>
+          <div class="text-sm">
+            <p class="text-blue-800 dark:text-blue-200 font-medium mb-1">Default Credentials</p>
+            <p class="text-blue-700 dark:text-blue-300">
+              If no admin credentials are configured, use:<br>
+              <strong>Username:</strong> murat<br>
+              <strong>Password:</strong> pass
+            </p>
+          </div>
+        </div>
+      </div>
+      -->
+    </div>
+  </div>
+
+  <!-- Dashboard Layout -->
+  <div id="dashboard" class="hidden h-screen flex flex-col">
+    <!-- Top Navigation -->
+    <nav class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-4 sm:px-6 lg:px-8 flex-shrink-0">
+      <div class="flex h-16 items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <div class="flex items-center justify-center h-10 w-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-bold text-lg shadow-lg">M</div>
+          <span class="text-lg sm:text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">MusicAI Admin</span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="toggleTheme()" class="inline-flex items-center gap-2 rounded-lg bg-gray-100 dark:bg-gray-800 px-3 sm:px-4 py-2 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700">
+            <i class="fas fa-moon dark:hidden text-lg"></i>
+            <i class="fas fa-sun hidden dark:block text-lg"></i>
+            <span class="hidden sm:inline">Theme</span>
+          </button>
+          <button onclick="logout()" class="inline-flex items-center gap-2 rounded-lg bg-red-100 dark:bg-red-900/30 px-3 sm:px-4 py-2 text-sm font-medium text-red-700 dark:text-red-300 hover:bg-red-200 dark:hover:bg-red-900/50">
+            <i class="fas fa-sign-out-alt text-lg"></i>
+            <span class="hidden sm:inline">Logout</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area with Sidebar -->
+    <div class="flex-1 flex overflow-hidden">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 overflow-y-auto fixed lg:static inset-y-0 left-0 z-30 lg:z-0">
+        <nav class="p-4 space-y-2">
+          <button onclick="showPage('dashboard')" data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left font-medium transition-all">
+            <i class="fas fa-home text-lg"></i>
+            Dashboard
+          </button>
+          <button onclick="showPage('users')" data-page="users" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left font-medium transition-all">
+            <i class="fas fa-users text-lg"></i>
+            Users
+          </button>
+          <button onclick="showPage('public-musics')" data-page="public-musics" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left font-medium transition-all">
+            <i class="fas fa-music text-lg"></i>
+            Public Musics
+          </button>
+          <button onclick="showPage('tasks')" data-page="tasks" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left font-medium transition-all">
+            <i class="fas fa-tasks text-lg"></i>
+            Tasks
+          </button>
+          <button onclick="showPage('notifications')" data-page="notifications" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left font-medium transition-all">
+            <i class="fas fa-bell text-lg"></i>
+            Notifications
+          </button>
+          <button onclick="showPage('logs')" data-page="logs" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left font-medium transition-all">
+            <i class="fas fa-file-alt text-lg"></i>
+            Logs
+          </button>
+          <button onclick="showPage('api-settings')" data-page="api-settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left font-medium transition-all">
+            <i class="fas fa-server text-lg"></i>
+            API Settings
+          </button>
+          <button onclick="showPage('app-settings')" data-page="app-settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left font-medium transition-all">
+            <i class="fas fa-cog text-lg"></i>
+            App Settings
+          </button>
+          
+          <!-- External Links Section -->
+          <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
+            <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 px-4">Legal Pages</p>
+            <a href="/privacy-policy" target="_blank" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left font-medium transition-all hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300">
+              <i class="fas fa-shield-alt text-lg"></i>
+              Privacy Policy
+            </a>
+            <a href="/terms-of-usage" target="_blank" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left font-medium transition-all hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300">
+              <i class="fas fa-file-contract text-lg"></i>
+              Terms of Usage
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Mobile Overlay -->
+      <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-20 lg:hidden hidden" onclick="toggleSidebar()"></div>
+
+      <!-- Page Content -->
+      <main class="flex-1 bg-gray-50 dark:bg-gray-950 overflow-y-auto">
+        <div class="p-4 sm:p-6">
+        
+        <!-- Dashboard Page -->
+        <div id="page-dashboard" class="page">
+          <!-- Dashboard Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">Analytics Dashboard</h1>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Overview of your MusicAI platform performance</p>
+            </div>
+            <button onclick="refreshDashboard()" class="btn-animate inline-flex items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 text-white font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+              <i id="refresh-dashboard-icon" class="fas fa-sync-alt text-lg"></i>
+              Refresh
+            </button>
+          </div>
+
+          <!-- Low Credit Warning -->
+          <div id="low-credit-warning" class="hidden mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
+            <div class="flex items-center gap-3">
+              <div class="flex-shrink-0">
+                <i class="fas fa-exclamation-triangle text-yellow-600 dark:text-yellow-400 text-lg"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-sm font-medium text-yellow-800 dark:text-yellow-200">Low Suno API Credits</h3>
+                <p class="text-sm text-yellow-700 dark:text-yellow-300 mt-1">
+                  Your Suno API credits are running low. Consider topping up to avoid service interruptions.
+                </p>
+              </div>
+              <button onclick="showPage('api-settings')" class="text-sm bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-1 rounded-md transition-colors">
+                Check Settings
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Stats Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+            <button onclick="showPage('users')" class="stat-card card-hover bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg text-left transition-all duration-300 hover:scale-105 hover:shadow-xl animate-delay-1">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-blue-100 text-sm font-medium">Total Users</p>
+                  <p id="stat-users" class="text-3xl sm:text-4xl font-bold mt-2" data-target="0">0</p>
+                  <p id="users-growth" class="text-blue-100 text-xs mt-1">Loading...</p>
+                </div>
+                <div class="bg-white/20 rounded-xl p-3">
+                  <i class="fas fa-users text-3xl"></i>
+                </div>
+              </div>
+            </button>
+            
+            <button onclick="showPage('tasks')" class="stat-card card-hover bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg text-left transition-all duration-300 hover:scale-105 hover:shadow-xl animate-delay-2">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-purple-100 text-sm font-medium">Total Tasks</p>
+                  <p id="stat-tasks" class="text-3xl sm:text-4xl font-bold mt-2" data-target="0">0</p>
+                  <p id="tasks-growth" class="text-purple-100 text-xs mt-1">Loading...</p>
+                </div>
+                <div class="bg-white/20 rounded-xl p-3">
+                  <i class="fas fa-music text-3xl"></i>
+                </div>
+              </div>
+            </button>
+            
+            <button onclick="showPage('tasks')" class="stat-card card-hover bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl p-6 text-white shadow-lg text-left transition-all duration-300 hover:scale-105 hover:shadow-xl animate-delay-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-emerald-100 text-sm font-medium">Completed</p>
+                  <p id="stat-completed" class="text-3xl sm:text-4xl font-bold mt-2" data-target="0">0</p>
+                  <p id="success-rate" class="text-emerald-100 text-xs mt-1">Loading...</p>
+                </div>
+                <div class="bg-white/20 rounded-xl p-3">
+                  <i class="fas fa-check-circle text-3xl"></i>
+                </div>
+              </div>
+            </button>
+            
+            <button onclick="showPage('api-settings')" class="stat-card card-hover bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-6 text-white shadow-lg text-left transition-all duration-300 hover:scale-105 hover:shadow-xl animate-delay-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-orange-100 text-sm font-medium">Suno API Credits</p>
+                  <p id="stat-suno-credits" class="text-3xl sm:text-4xl font-bold mt-2" data-target="0">0</p>
+                  <p id="suno-credits-status" class="text-orange-100 text-xs mt-1">Loading...</p>
+                </div>
+                <div class="bg-white/20 rounded-xl p-3">
+                  <i class="fas fa-coins text-3xl"></i>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Charts and Analytics Section -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Task Status Chart -->
+            <div class="card-hover bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-6 animate-delay-1">
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Task Status Distribution</h3>
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+                  <span class="text-sm text-gray-600 dark:text-gray-400">Pending</span>
+                  <div class="w-3 h-3 bg-green-500 rounded-full ml-4"></div>
+                  <span class="text-sm text-gray-600 dark:text-gray-400">Completed</span>
+                  <div class="w-3 h-3 bg-red-500 rounded-full ml-4"></div>
+                  <span class="text-sm text-gray-600 dark:text-gray-400">Failed</span>
+                </div>
+              </div>
+              <div class="relative h-64">
+                <canvas id="taskStatusChart"></canvas>
+              </div>
+            </div>
+
+        <!-- User Activity Chart -->
+        <div class="card-hover bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-6 animate-delay-2">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">User Activity</h3>
+            <div class="flex items-center gap-2">
+              <div class="flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+                <button onclick="changeActivityPeriod('weekly')" id="period-weekly" class="activity-period-btn px-3 py-1 text-xs font-medium rounded-md transition-all duration-200 bg-indigo-600 text-white">
+                  Weekly
+                </button>
+                <button onclick="changeActivityPeriod('monthly')" id="period-monthly" class="activity-period-btn px-3 py-1 text-xs font-medium rounded-md transition-all duration-200 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+                  Monthly
+                </button>
+                <button onclick="changeActivityPeriod('yearly')" id="period-yearly" class="activity-period-btn px-3 py-1 text-xs font-medium rounded-md transition-all duration-200 text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+                  Yearly
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="relative h-64">
+            <canvas id="userActivityChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+          <!-- Recent Activity and System Health -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Recent Tasks -->
+            <div class="lg:col-span-2 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Recent Tasks</h3>
+                <button onclick="showPage('tasks')" class="text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 text-sm font-medium">
+                  View All
+                </button>
+              </div>
+              <div id="recent-tasks-list" class="space-y-4">
+                <!-- Recent tasks will be populated here -->
+              </div>
+            </div>
+
+            <!-- System Health -->
+            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-6">
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-6">System Health</h3>
+              <div class="space-y-4 system-health">
+                <div class="flex items-center justify-between api-status">
+                  <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse status-indicator"></div>
+                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100">API Status</span>
+                  </div>
+                  <span class="text-sm text-green-600 dark:text-green-400 font-medium status-text">Online</span>
+                </div>
+                <div class="flex items-center justify-between database-status">
+                  <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse status-indicator"></div>
+                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100">Database</span>
+                  </div>
+                  <span class="text-sm text-green-600 dark:text-green-400 font-medium status-text">Connected</span>
+                </div>
+                <div class="flex items-center justify-between firebase-status">
+                  <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse status-indicator"></div>
+                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100">Firebase</span>
+                  </div>
+                  <span class="text-sm text-green-600 dark:text-green-400 font-medium status-text">Active</span>
+                </div>
+                <div class="flex items-center justify-between suno-api-status">
+                  <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 bg-yellow-500 rounded-full animate-pulse status-indicator"></div>
+                    <span class="text-sm font-medium text-gray-900 dark:text-gray-100">Suno API</span>
+                  </div>
+                  <span class="text-sm text-yellow-600 dark:text-yellow-400 font-medium status-text">Limited</span>
+                </div>
+              </div>
+              
+              <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3">Quick Actions</h4>
+                <div class="space-y-2">
+                  <button onclick="showPage('api-settings')" class="w-full text-left px-3 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                    <i class="fas fa-cog mr-2"></i>API Settings
+                  </button>
+                  <button onclick="showPage('app-settings')" class="w-full text-left px-3 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                    <i class="fas fa-sliders-h mr-2"></i>App Settings
+                  </button>
+                  <button onclick="showPage('logs')" class="w-full text-left px-3 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                    <i class="fas fa-file-alt mr-2"></i>View Logs
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- World Map - Dashboard Bottom -->
+          <div class="map-container card-hover bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-6 mt-8">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">User Distribution by Country</h3>
+              <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 text-xs">
+                  <div class="flex items-center gap-1">
+                    <div class="w-3 h-3 rounded" style="background-color: #1e40af;"></div>
+                    <span class="text-gray-600 dark:text-gray-400">10+</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-3 h-3 rounded" style="background-color: #2563eb;"></div>
+                    <span class="text-gray-600 dark:text-gray-400">5-9</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-3 h-3 rounded" style="background-color: #3b82f6;"></div>
+                    <span class="text-gray-600 dark:text-gray-400">2-4</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-3 h-3 rounded" style="background-color: #60a5fa;"></div>
+                    <span class="text-gray-600 dark:text-gray-400">1</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-3 h-3 rounded" style="background-color: #e5e7eb;"></div>
+                    <span class="text-gray-600 dark:text-gray-400">0</span>
+                  </div>
+                </div>
+                <div class="text-sm text-gray-500 dark:text-gray-400">
+                  <span id="dashboard-total-countries">0</span> countries
+                </div>
+              </div>
+            </div>
+            <div class="relative h-96">
+              <div id="dashboardWorldMap" class="w-full h-full"></div>
+            </div>
+            <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2" id="dashboardCountryList">
+              <!-- Country list will be populated here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Users Page -->
+        <div id="page-users" class="page">
+          <!-- Page Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+            <div>
+              <div class="flex items-center gap-3 mb-1">
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">Users</h1>
+                <span id="users-count-badge" class="badge-animate inline-flex items-center rounded-full bg-indigo-100 dark:bg-indigo-900/40 px-3 py-1 text-sm font-medium text-indigo-800 dark:text-indigo-200">
+                  <span id="users-count">0</span>&nbsp;Total
+                </span>
+              </div>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Manage user accounts and credits</p>
+            </div>
+            <button id="refresh-users-btn" onclick="refreshUsers()" class="btn-animate inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 text-white font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+              <i id="refresh-users-icon" class="fas fa-sync-alt text-lg"></i>
+              Refresh
+            </button>
+          </div>
+          
+          <!-- Search Bar -->
+          <div class="mb-4">
+            <input id="users-filter" oninput="applyTableFilters('users')" placeholder="Search users by ID, platform, or credits..." class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+          </div>
+
+          <!-- World Map -->
+          <div class="map-container card-hover bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-6 mb-6">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">User Distribution by Country</h3>
+              <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 text-xs">
+                  <div class="flex items-center gap-1">
+                    <div class="w-3 h-3 rounded" style="background-color: #1e40af;"></div>
+                    <span class="text-gray-600 dark:text-gray-400">10+</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-3 h-3 rounded" style="background-color: #2563eb;"></div>
+                    <span class="text-gray-600 dark:text-gray-400">5-9</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-3 h-3 rounded" style="background-color: #3b82f6;"></div>
+                    <span class="text-gray-600 dark:text-gray-400">2-4</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-3 h-3 rounded" style="background-color: #60a5fa;"></div>
+                    <span class="text-gray-600 dark:text-gray-400">1</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-3 h-3 rounded" style="background-color: #e5e7eb;"></div>
+                    <span class="text-gray-600 dark:text-gray-400">0</span>
+                  </div>
+                </div>
+                <div class="text-sm text-gray-500 dark:text-gray-400">
+                  <span id="total-countries">0</span> countries
+                </div>
+              </div>
+            </div>
+            <div class="relative h-96">
+              <div id="worldMap" class="w-full h-full"></div>
+            </div>
+            <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2" id="countryList">
+              <!-- Country list will be populated here -->
+            </div>
+          </div>
+
+          <div class="card-hover bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table id="users" class="min-w-full divide-y divide-gray-200 dark:divide-gray-800">
+                <thead class="bg-gray-50 dark:bg-gray-800">
+                  <tr>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">User ID</th>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Username</th>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Credits</th>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase hidden sm:table-cell">Platform</th>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase hidden md:table-cell">Country</th>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase hidden lg:table-cell">Music Count</th>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase hidden xl:table-cell">Created</th>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody" class="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Detail Page -->
+        <div id="page-user-detail" class="page">
+          <button onclick="showPage('users')" class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 hover:underline mb-6">
+            <i class="fas fa-arrow-left text-lg"></i>
+            Back to Users
+          </button>
+          <h1 class="text-2xl sm:text-3xl font-bold mb-6">User Details</h1>
+          
+          <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-4 sm:p-6 mb-6">
+            <form id="user-detail-form" onsubmit="saveUserDetail(event)" class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">User ID</label>
+                  <input id="detail-user-id" type="text" readonly class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Username</label>
+                  <input id="detail-username" type="text" class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Remaining Credit</label>
+                  <input id="detail-remaining-credit" type="number" step="0.01" class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Platform</label>
+                  <input id="detail-platform" type="text" class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Country</label>
+                  <div class="relative">
+                    <input id="detail-country" type="text" list="countries-list" placeholder="Select or type country name" class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500" />
+                    <datalist id="countries-list">
+                      <!-- Countries will be populated dynamically -->
+                    </datalist>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Created At</label>
+                  <input id="detail-created-at" type="text" readonly class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100" />
+                </div>
+              </div>
+              <div class="flex gap-3">
+                  <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 text-base font-semibold text-white shadow-lg hover:from-indigo-700 hover:to-purple-700">
+                    <i class="fas fa-check text-lg"></i>
+                    Save Changes
+                  </button>
+                  <button type="button" onclick="deleteUser()" class="inline-flex items-center gap-2 rounded-lg bg-red-600 hover:bg-red-700 px-6 py-3 text-base font-semibold text-white shadow-lg transition-all">
+                    <i class="fas fa-trash text-lg"></i>
+                    Delete User
+                  </button>
+                </div>
+            </form>
+          </div>
+
+          <div class="flex items-center gap-3 mb-4">
+            <h2 class="text-xl sm:text-2xl font-bold">User Tasks</h2>
+            <span id="user-tasks-count-badge" class="inline-flex items-center rounded-full bg-indigo-100 dark:bg-indigo-900/40 px-3 py-1 text-sm font-medium text-indigo-800 dark:text-indigo-200">
+              <span id="user-tasks-count">0</span>&nbsp;Tasks
+            </span>
+          </div>
+          <div id="user-tasks-container" class="space-y-4 mb-8"></div>
+
+          <div class="flex items-center gap-3 mb-4">
+            <h2 class="text-xl sm:text-2xl font-bold">User Logs</h2>
+            <span id="user-logs-count-badge" class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/40 px-3 py-1 text-sm font-medium text-green-800 dark:text-green-200">
+              <span id="user-logs-count">0</span>&nbsp;Logs
+            </span>
+            <button onclick="refreshUserLogs()" class="inline-flex items-center gap-2 rounded-lg bg-green-600 hover:bg-green-700 px-4 py-2.5 text-white font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+              <i class="fas fa-sync-alt text-lg"></i>
+              Refresh
+            </button>
+          </div>
+          <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl overflow-hidden">
+            <div class="max-h-96 overflow-y-auto">
+              <div id="user-logs-container" class="divide-y divide-gray-200 dark:divide-gray-700">
+                <!-- User logs will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Public Musics Page -->
+        <div id="page-public-musics" class="page">
+          <!-- Page Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="flex items-center gap-3 mb-1">
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">Public Musics</h1>
+                <span id="public-musics-count-badge" class="inline-flex items-center rounded-full bg-purple-100 dark:bg-purple-900/40 px-3 py-1 text-sm font-medium text-purple-800 dark:text-purple-200">
+                  <span id="public-musics-count">0</span>&nbsp;Total
+                </span>
+              </div>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Manage public music uploads and likes</p>
+            </div>
+            <button id="refresh-public-musics-btn" onclick="refreshPublicMusics()" class="inline-flex items-center justify-center gap-2 rounded-lg bg-purple-600 hover:bg-purple-700 px-4 py-2.5 text-white font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+              <i id="refresh-public-musics-icon" class="fas fa-sync-alt text-lg"></i>
+              Refresh
+            </button>
+          </div>
+          
+          <!-- Search Bar -->
+          <div class="mb-6">
+            <input id="public-musics-filter" oninput="applyTableFilters('public-musics')" placeholder="Search musics by title, user, or description..." class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all focus:border-purple-400 focus:ring-2 focus:ring-purple-400/10" />
+          </div>
+          
+          <!-- Public Musics Table -->
+          <div class="card-hover bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table id="public-musics" class="min-w-full divide-y divide-gray-200 dark:divide-gray-800">
+                <thead class="bg-gray-50 dark:bg-gray-800">
+                  <tr>
+                   <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Song</th>
+                   <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">User</th>
+                   <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase hidden sm:table-cell">Duration</th>
+                   <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase hidden md:table-cell">Style</th>
+                   <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase hidden lg:table-cell">Likes</th>
+                   <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase hidden xl:table-cell">Created</th>
+                   <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="public-musics-tbody" class="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-800">
+                  <!-- Public musics will be populated here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tasks Page -->
+        <div id="page-tasks" class="page">
+          <!-- Page Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="flex items-center gap-3 mb-1">
+                <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">Tasks</h1>
+                <span id="tasks-count-badge" class="inline-flex items-center rounded-full bg-indigo-100 dark:bg-indigo-900/40 px-3 py-1 text-sm font-medium text-indigo-800 dark:text-indigo-200">
+                  <span id="tasks-count">0</span>&nbsp;Total
+                </span>
+              </div>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Monitor music generation tasks and results</p>
+            </div>
+            <button id="refresh-tasks-btn" onclick="refreshTasks()" class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 text-white font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+              <i id="refresh-tasks-icon" class="fas fa-sync-alt text-lg"></i>
+              Refresh
+            </button>
+          </div>
+          
+          <!-- Search Bar -->
+          <div class="mb-6">
+            <input id="tasks-filter" oninput="applyTableFilters('tasks')" placeholder="Search tasks by ID, user, status, or lyrics..." class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+          </div>
+          <div id="tasks-container" class="space-y-4"></div>
+        </div>
+
+        <!-- Notifications Page -->
+        <div id="page-notifications" class="page">
+          <!-- Page Header -->
+          <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">Notifications</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Send push notifications to users via Firebase</p>
+          </div>
+          
+          <!-- Notification Form -->
+          <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-4 sm:p-6 mb-6">
+            <form onsubmit="sendNotification(event)" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Notification Title</label>
+                  <input id="notification-title" placeholder="Enter notification title" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" required />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Target Users</label>
+                  <select id="target-users" onchange="handleTargetUsersChange()" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" required>
+                    <option value="all">All Users</option>
+                    <option value="specific">Specific Users</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Notification Body</label>
+                <textarea id="notification-body" rows="3" placeholder="Enter notification message" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" required></textarea>
+              </div>
+              
+              <div id="user-selection" class="hidden">
+                <div class="flex items-center justify-between mb-3">
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Select Users</label>
+                  <div class="flex gap-2">
+                    <button type="button" onclick="deselectAllUsers()" class="inline-flex items-center gap-2 px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm">
+                      <i class="fas fa-times text-sm"></i>
+                      Deselect All
+                    </button>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <input id="user-search" oninput="filterUsers()" placeholder="Search users by ID or platform..." class="w-full px-4 py-2 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                </div>
+                <div class="max-h-64 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800">
+                  <div id="user-checkboxes" class="divide-y divide-gray-200 dark:divide-gray-700">
+                    <!-- User checkboxes will be populated here -->
+                  </div>
+                </div>
+                <div id="selected-users-count" class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                  <span id="selected-count">0</span>/10 users selected
+                </div>
+              </div>
+              
+              <div>
+                <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 text-base font-semibold text-white shadow-lg hover:from-indigo-700 hover:to-purple-700 transition-all">
+                  <i class="fas fa-paper-plane text-lg"></i>
+                  Send Notification
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Logs Page -->
+        <div id="page-logs" class="page">
+          <!-- Page Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">System Logs</h1>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">View and filter system logs by user and date range</p>
+            </div>
+            <button onclick="refreshLogs()" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 text-white font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+              <i id="refresh-logs-icon" class="fas fa-sync-alt text-lg"></i>
+              Refresh
+            </button>
+          </div>
+
+          <!-- Filters -->
+          <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-4 sm:p-6 mb-6">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Filters</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- User Filter -->
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">User</label>
+                <select id="logs-user-filter" onchange="filterLogs()" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10">
+                  <option value="">All Users</option>
+                </select>
+              </div>
+              
+              <!-- Date From -->
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">From Date</label>
+                <input type="date" id="logs-date-from" onchange="filterLogs()" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+              </div>
+              
+              <!-- Date To -->
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">To Date</label>
+                <input type="date" id="logs-date-to" onchange="filterLogs()" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+              </div>
+            </div>
+            
+            <!-- Clear Filters -->
+            <div class="mt-4">
+              <button onclick="clearLogsFilters()" class="inline-flex items-center gap-2 rounded-lg bg-gray-600 hover:bg-gray-700 px-4 py-2 text-white text-sm font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+                <i class="fas fa-times text-sm"></i>
+                Clear Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Logs Table -->
+          <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl overflow-hidden">
+            <div class="px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-800">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Logs</h3>
+                <span id="logs-count-badge" class="inline-flex items-center rounded-full bg-indigo-100 dark:bg-indigo-900/40 px-3 py-1 text-sm font-medium text-indigo-800 dark:text-indigo-200">
+                  <span id="logs-count">0</span>&nbsp;Total
+                </span>
+              </div>
+            </div>
+            
+            <div class="max-h-96 overflow-y-auto">
+              <div id="logs-container" class="divide-y divide-gray-200 dark:divide-gray-700">
+                <!-- Logs will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="page-api-settings" class="page">
+          <!-- Page Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">API Settings</h1>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Configure application environment variables</p>
+            </div>
+            <button onclick="refreshSettings()" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 text-white font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+              <i id="refresh-settings-icon" class="fas fa-sync-alt text-lg"></i>
+              Refresh
+            </button>
+          </div>
+
+          <!-- Missing Environment Variables Warning -->
+          <div id="missing-env-vars-warning" class="hidden mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
+            <div class="flex items-center gap-3">
+              <div class="flex-shrink-0">
+                <i class="fas fa-exclamation-triangle text-red-600 dark:text-red-400 text-lg"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-sm font-medium text-red-800 dark:text-red-200">Missing Environment Variables</h3>
+                <p id="missing-vars-list" class="text-sm text-red-700 dark:text-red-300 mt-1">
+                  Please configure the missing environment variables below.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Firebase Service Account Key Upload -->
+          <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-4 sm:p-6 mb-6">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Firebase Service Account Key</h3>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4">
+                <div class="flex-1">
+                  <label for="firebase-key-file" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Upload Firebase Service Account Key JSON
+                  </label>
+                  <input 
+                    type="file" 
+                    id="firebase-key-file" 
+                    accept=".json" 
+                    class="block w-full text-sm text-gray-500 dark:text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-indigo-900/40 dark:file:text-indigo-300"
+                    onchange="handleFirebaseKeyUpload(event)"
+                  >
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    Select your Firebase service account key JSON file
+                  </p>
+                </div>
+                <div class="flex-shrink-0">
+                  <button 
+                    type="button" 
+                    onclick="checkFirebaseKeyStatus()" 
+                    class="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-white text-sm font-medium transition-all duration-200 shadow-sm hover:shadow-md"
+                  >
+                    <i class="fas fa-check text-sm"></i>
+                    Check Status
+                  </button>
+                </div>
+              </div>
+              
+              <!-- Firebase Key Status -->
+              <div id="firebase-key-status" class="hidden p-3 rounded-lg border">
+                <div class="flex items-center gap-2">
+                  <i id="firebase-status-icon" class="fas fa-circle text-sm"></i>
+                  <span id="firebase-status-text" class="text-sm font-medium"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Environment Variables Form -->
+          <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-4 sm:p-6 mb-6">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Environment Variables</h3>
+            <form id="env-settings-form" onsubmit="saveEnvSettings(event)" class="space-y-6">
+              
+              <!-- API Configuration -->
+              <div class="border-l-4 border-blue-500 pl-4">
+                <h4 class="text-md font-semibold text-gray-900 dark:text-gray-100 mb-3">API Configuration</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Suno API Base URL</label>
+                    <input id="SUNO_API_BASE" type="url" placeholder="https://api.sunoapi.org/api/v1" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Suno API Key</label>
+                    <input id="SUNO_API_KEY" type="password" placeholder="Your Suno API key" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Public Callback Base URL</label>
+                    <input id="PUBLIC_CALLBACK_BASE_URL" type="url" placeholder="https://yourdomain.com" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Suno API Model</label>
+                    <input id="SUNO_API_MODEL" type="text" placeholder="V4" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">RevenueCat API Key</label>
+                    <input id="REVENUECAT_API_KEY" type="password" placeholder="Your RevenueCat API key" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Database Configuration -->
+              <div class="border-l-4 border-green-500 pl-4">
+                <h4 class="text-md font-semibold text-gray-900 dark:text-gray-100 mb-3">Database Configuration</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Supabase URL</label>
+                    <input id="SUPABASE_URL" type="url" placeholder="https://your-project.supabase.co" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Supabase Service Role Key</label>
+                    <input id="SUPABASE_SERVICE_ROLE_KEY" type="password" placeholder="Your Supabase service role key" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                  <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Supabase DB URL</label>
+                    <input id="SUPABASE_DB_URL" type="url" placeholder="postgresql://user:password@host:port/database" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Admin Configuration -->
+              <div class="border-l-4 border-purple-500 pl-4">
+                <h4 class="text-md font-semibold text-gray-900 dark:text-gray-100 mb-3">Admin Configuration</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Admin Username</label>
+                    <input id="ADMIN_USERNAME" type="text" placeholder="murat" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Admin Password</label>
+                    <input id="ADMIN_PASSWORD" type="password" placeholder="pass" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                  <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Admin JWT Secret</label>
+                    <input id="ADMIN_JWT_SECRET" type="password" placeholder="Your JWT secret key" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 text-base font-semibold text-white shadow-lg hover:from-indigo-700 hover:to-purple-700 transition-all">
+                  <i class="fas fa-save text-lg"></i>
+                  Save All Settings
+                </button>
+                <button type="button" onclick="resetEnvSettings()" class="inline-flex items-center gap-2 rounded-lg bg-gray-600 hover:bg-gray-700 px-6 py-3 text-base font-semibold text-white shadow-lg transition-all">
+                  <i class="fas fa-undo text-lg"></i>
+                  Reset to Current
+                </button>
+                <button type="button" onclick="togglePasswordVisibility()" class="inline-flex items-center gap-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 px-6 py-3 text-base font-semibold text-white shadow-lg transition-all">
+                  <i id="password-toggle-icon" class="fas fa-eye text-lg"></i>
+                  <span id="password-toggle-text">Show Passwords</span>
+                </button>
+                <button type="button" onclick="showDownloadEnvDialog()" class="inline-flex items-center gap-2 rounded-lg bg-green-600 hover:bg-green-700 px-6 py-3 text-base font-semibold text-white shadow-lg transition-all">
+                  <i class="fas fa-download text-lg"></i>
+                  Download .env File
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Current Settings Display -->
+          <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl overflow-hidden">
+            <div class="px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-800">
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Current Environment Variables</h3>
+            </div>
+            <div class="max-h-96 overflow-y-auto">
+              <div id="current-settings-container" class="divide-y divide-gray-200 dark:divide-gray-700">
+                <!-- Current settings will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- App Settings Page -->
+        <div id="page-app-settings" class="page">
+          <!-- Page Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">App Settings</h1>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Configure application settings and feature flags</p>
+            </div>
+            <button onclick="refreshAppSettings()" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 text-white font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+              <i id="refresh-app-settings-icon" class="fas fa-sync-alt text-lg"></i>
+              Refresh
+            </button>
+          </div>
+
+          <!-- Product Packages Section -->
+          <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-4 sm:p-6 mb-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Product Packages</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Predefined packages with customizable credit amounts</p>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="product-packages-container">
+              <!-- Product packages will be loaded here -->
+            </div>
+          </div>
+
+          <!-- App Settings List -->
+          <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-4 sm:p-6">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Application Settings</h3>
+            <div class="overflow-x-auto max-h-96 border border-gray-200 dark:border-gray-800 rounded-xl">
+              <table id="app-settings" class="min-w-full divide-y divide-gray-200 dark:divide-gray-800">
+                <thead class="bg-gray-50 dark:bg-gray-800 sticky top-0">
+                  <tr>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Setting</th>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Description</th>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Last Updated</th>
+                    <th class="px-4 sm:px-6 py-3 sm:py-4 text-left text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- App Settings Edit Page -->
+        <div id="page-app-settings-edit" class="page">
+          <!-- Page Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <div class="flex items-center gap-3 mb-2">
+                <button onclick="showPage('app-settings')" class="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors">
+                  <i class="fas fa-arrow-left text-lg"></i>
+                  Back to Settings
+                </button>
+              </div>
+              <h1 id="edit-page-title" class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">Edit Setting</h1>
+              <p id="edit-page-description" class="text-sm text-gray-500 dark:text-gray-400 mt-1">Edit the setting content using the rich text editor</p>
+            </div>
+            <div class="flex gap-3">
+              <button onclick="previewCurrentSetting()" class="inline-flex items-center gap-2 rounded-lg bg-gray-600 hover:bg-gray-700 px-4 py-2.5 text-white font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+                <i class="fas fa-eye text-lg"></i>
+                Preview
+              </button>
+              <button onclick="saveCurrentSetting()" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 text-white font-medium transition-all duration-200 shadow-sm hover:shadow-md">
+                <i class="fas fa-save text-lg"></i>
+                Save Changes
+              </button>
+            </div>
+          </div>
+
+             <!-- CKEditor 5 HTML Editor -->
+             <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-xl rounded-2xl p-4 sm:p-6">
+               <div class="flex items-center justify-between mb-4">
+                 <h3 id="editor-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Content Editor</h3>
+                 <div class="flex gap-2">
+                   <button id="toggle-editor-mode" onclick="toggleEditorMode()" class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors">
+                     <i id="mode-icon" class="fas fa-code text-sm"></i>
+                     <span id="mode-text">View HTML</span>
+                   </button>
+                 </div>
+               </div>
+               
+               <div class="mb-4">
+                 <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">HTML Content</label>
+                 
+                 <!-- Rich Text Editor Container -->
+                 <div id="rich-editor-container" class="border border-gray-300 dark:border-gray-600 rounded-xl overflow-hidden shadow-sm">
+                   <div id="html-editor" class="min-h-[500px]"></div>
+                 </div>
+                 
+                 <!-- Raw HTML Editor Container -->
+                 <div id="html-editor-container" class="hidden border border-gray-300 dark:border-gray-600 rounded-xl overflow-hidden shadow-sm">
+                   <div class="bg-gray-50 dark:bg-gray-800 px-3 py-2 border-b border-gray-200 dark:border-gray-700">
+                     <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                       <i class="fas fa-code text-xs"></i>
+                       <span>Raw HTML Editor</span>
+                     </div>
+                   </div>
+                   <textarea id="raw-html-editor" class="w-full min-h-[500px] p-4 font-mono text-sm bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 border-0 resize-none focus:outline-none" placeholder="Enter your HTML content here..."></textarea>
+                 </div>
+               </div>
+             </div>
+        </div>
+    
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Product Package Dialog -->
+  <div id="product-package-dialog" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white dark:bg-gray-900 rounded-2xl p-6 w-full max-w-md mx-4 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="product-dialog-title" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Add Product Package</h3>
+        <button onclick="closeProductDialog()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+          <i class="fas fa-times text-lg"></i>
+        </button>
+      </div>
+      
+      <form id="product-package-form" onsubmit="saveProductPackage(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Product ID</label>
+          <input id="product-id" type="text" placeholder="e.g., com.yourapp.credits_100" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" required />
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Credits</label>
+          <input id="product-credits" type="number" placeholder="100" min="1" class="w-full px-4 py-3 rounded-lg border bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10" required />
+        </div>
+        
+        <div class="flex gap-3 pt-4">
+          <button type="button" onclick="closeProductDialog()" class="flex-1 px-4 py-3 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors">
+            Save Package
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
